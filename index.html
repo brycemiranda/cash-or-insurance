@@ -175,7 +175,7 @@ async function pick(s){
 }
 function fillPlans(){
   const pl=$('plan');pl.replaceChildren();
-  entry[1].forEach((p,k)=>{if(p[0]!==+$('payer').value)return;const o=el('option',null,cur.plans[p[1]]+(p[3]===1?' (likely comparable)':''));o.value=k;pl.append(o)});
+  entry[1].forEach((p,k)=>{if(p[0]!==+$('payer').value)return;const o=el('option',null,cur.plans[p[1]]+(p[3]===1?' (estimate, '+p[8]+'%)':''));o.value=k;pl.append(o)});
   const ok=[...pl.options].find(o=>entry[1][+o.value][3]===0);if(ok)pl.value=ok.value;
   draw();
 }
@@ -191,12 +191,13 @@ function draw(){
   const b2=el('div','box'+(!cashWins&&!tie?' win':''));b2.append(el('p','meta','Use insurance'),el('p','n',money(ins)));two.append(b1,b2);
   out.append(tie?el('div','verdict v-ins','About the same either way'):cashWins?el('div','verdict v-cash','Cash saves you '+money(ins-cash)):el('div','verdict v-ins','Insurance saves you '+money(cash-ins)),two);
   out.append(el('p','meta','Your insurer’s negotiated price is '+money(rate)+'. '+(other>0?'With '+whole(other)+' of other care expected this year, '+(fromDed===0?'your deductible will be used up anyway, so this adds '+coi+'% of it.':(rest===0?'you still pay all of it, since it falls within your deductible.':'this adds '+money(fromDed)+' toward your deductible, then '+coi+'% of the rest.')):(rest===0?'It all falls within your deductible, so you pay all of it.':fromDed===0?'Your deductible is met, so you pay '+coi+'% of it.':'You pay '+money(fromDed)+' to finish your deductible, then '+coi+'% of the remaining '+money(rest)+'.'))));
-  if(p[3]===1){const w=el('div','verdict v-likely');w.style.fontSize='15px';w.textContent='Likely comparable, with a caveat';out.append(w);
-    if(p[4]&1)out.append(el('p','meta','The file adds a condition that can change this price: “'+cur.footnotes[p[5]].replace(/\s+/g,' ').trim()+'”'));
-    if(p[4]&2)out.append(el('p','meta','The file doesn’t say what unit the insurer’s price is for. It’s a fee-schedule price on the same line, so it’s probably one service.'))}
+  if(p[3]===1){const w=el('div','verdict v-likely');w.style.fontSize='15px';w.textContent='Estimate · '+p[8]+'% confident these prices cover the same service';out.append(w);
+    out.append(el('p','meta','Not verified: the file leaves a question open. Our confidence model was trained on 300 blind pairs labeled by five independent AI runs (Claude, GPT, Gemini); it weighs the pricing method, the file’s notes and footnotes, and how this price compares with verified prices for the same service here.'));
+    if(p[4]&1)out.append(el('p','meta','Open question: the file adds a condition that can change this price: “'+cur.footnotes[p[5]].replace(/\s+/g,' ').trim()+'”'));
+    if(p[4]&2)out.append(el('p','meta','Open question: the file doesn’t say what unit the insurer’s price is for. It’s a fee-schedule price on the same line, so it’s probably one service.'))}
   if(cashWins)out.append(el('p','meta','“Use insurance” is how much more you’d pay this year, counting your other expected care. The doctor’s bill (e.g. the radiologist) is separate and not included.'));
   const d=el('details');d.append(el('summary',null,'Where this comes from'));
-  d.append(el('p','meta',H.hospitals.find(h=>h.slug===$('hosp').value).name+' price file, line'+(p[7]>1?'s ':' ')+p[6].map(fmt).join(', ')+(p[7]>2?' and '+(p[7]-2)+' more':'')+'. '+(p[3]===0?'Passed all seven fairness checks.':'Passed every check except the caveat above.')));out.append(d);
+  d.append(el('p','meta',H.hospitals.find(h=>h.slug===$('hosp').value).name+' price file, line'+(p[7]>1?'s ':' ')+p[6].map(fmt).join(', ')+(p[7]>2?' and '+(p[7]-2)+' more':'')+'. '+(p[3]===0?'Passed all seven fairness checks (verified).':'Did not fail any check, but at least one is still open; shown as an estimate.')));out.append(d);
   const btn=el('button','btn','Compare this at every H+H hospital');btn.onclick=compareAll;out.append(btn);
 }
 async function compareAll(){
@@ -214,19 +215,19 @@ async function compareAll(){
     tr.append(el('td',null,r.h.name.replace(/ (Hospital|Medical) Center$| Hospital$/,'')),el('td','r',money(r.cash)),el('td','r',r.found?money(r.ins)+(r.found.tier?' *':''):'—'),el('td','r',r.found?(r.found.cash<r.ins-0.005?'Cash':'Insurance'):'Cash only'));t.append(tr)});
   const wrap=el('div');wrap.style.overflowX='auto';wrap.append(t);card.append(wrap);
   const miss=rows.filter(r=>r.cash==null).length;
-  card.append(el('p','meta','— means your plan has no comparable price for this service there. * likely comparable. '+(miss?miss+' hospital'+(miss>1?'s don’t':' doesn’t')+' list this service.':'')));
+  card.append(el('p','meta','— means your plan has no comparable price for this service there. * estimate (not verified). '+(miss?miss+' hospital'+(miss>1?'s don’t':' doesn’t')+' list this service.':'')));
 }
 function drawAbout(){
   const hs=H.hospitals,sum=k=>hs.reduce((a,h)=>a+k(h),0),rec=sum(h=>h.records),tot=sum(h=>h.comparisons),c=sum(h=>h.tiers.comparable),l=sum(h=>h.tiers.likely),cl=sum(h=>h.cash_lower.comparable),mb=sum(h=>h.raw_mb),secs=sum(h=>h.seconds);
-  $('aboutText').textContent='Every number comes from the official price files of '+hs.length+' NYC Health + Hospitals hospital'+(hs.length>1?'s':'')+' ('+(mb/1000).toFixed(2)+' GB, '+fmt(rec)+' price records). Our pipeline checks each insurer’s price against the cash price with seven fairness checks. Plans that pass all seven are shown; plans whose only issue is a footnote or a missing unit note are shown as “likely comparable”; the rest are left out.';
-  const st=$('stats');[[fmt(tot),'insurer comparisons checked'],[fmt(c),'pass all seven checks'],[fmt(l),'likely comparable'],[pctf(cl/c),'cash lower (all seven pass)']].forEach(([b,s])=>{const d=el('div','stat');d.append(el('b',null,b),el('span',null,s));st.append(d)});
+  $('aboutText').textContent='Every number comes from the official price files of '+hs.length+' NYC Health + Hospitals hospital'+(hs.length>1?'s':'')+' ('+(mb/1000).toFixed(2)+' GB, '+fmt(rec)+' price records). Our pipeline checks each insurer’s price against the cash price with seven fairness checks. Plans that pass all seven are shown; plans that fail no check but leave one open are shown as estimates, with a confidence from our model, when it is at least 50% sure; the rest are left out.';
+  const st=$('stats');[[fmt(tot),'insurer comparisons checked'],[fmt(c),'pass all seven checks'],[fmt(l),'shown as estimates'],[pctf(cl/c),'cash lower (all seven pass)']].forEach(([b,s])=>{const d=el('div','stat');d.append(el('b',null,b),el('span',null,s));st.append(d)});
   const t=el('table','cmp'),hd=el('tr');['Hospital','Records','Comparable','Cash lower'].forEach((x,i)=>hd.append(el('th',i?'r':null,x)));t.append(hd);
   hs.forEach(h=>{const tr=el('tr');tr.append(el('td',null,h.name),el('td','r',fmt(h.records)),el('td','r',fmt(h.tiers.comparable)),el('td','r',h.tiers.comparable?pctf(h.cash_lower.comparable/h.tiers.comparable):'—'));t.append(tr)});
   const w=el('div');w.style.overflowX='auto';w.append(t);$('hlist').append(w,el('p','meta','Built in '+Math.round(secs)+' s total on a 2-core machine.'));
   const A=TESTS.A_rule_tests,B=TESTS.B_fidelity,C=TESTS.C_agreement,E=C.elmhurst_holdout,ul=el('ul','checks');
   [['Rule tests',A.passed+' of '+A.total+' hand-made edge cases give the expected verdict.'],
    ['Fidelity',fmt(B.raw_lines_rechecked)+' raw file lines (Bellevue and Elmhurst) re-read with a separate parser: '+B.mismatches+' mismatches; record counts match exactly.'],
-   ['Human review, independent test',E.likely[0]+' of 18 blind-reviewed Elmhurst pairs agree with the human label when “likely comparable” counts as comparable ('+E.strict[0]+' of 18 with strict rules). The rules were never tuned on these pairs. The one miss is a one-cent rounding difference.'],
+   ['Human review, independent test',E.likely[0]+' of 18 blind-reviewed Elmhurst pairs agree with the human label when estimates count as comparable ('+E.strict[0]+' of 18 with strict rules). The rules were never tuned on these pairs. The one miss is a one-cent rounding difference.'],
    ['Human review, Bellevue',C.bellevue.likely[0]+' of 18 agree ('+C.bellevue.strict[0]+' strict). Three rule fixes came from these pairs, so they are not an independent test.']
   ].forEach(([h,s])=>{const li=el('li');li.append(el('span','y','✓'));const sp=el('span');sp.append(el('b',null,h+': '),document.createTextNode(s));li.append(sp);ul.append(li)});
   $('tests').append(ul);

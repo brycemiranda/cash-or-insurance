@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09",
+ "built": "2026-12-10",
  "buckets": 40,
  "hospitals": [
   {
@@ -9,30 +9,25 @@
    "file": "1013924372.csv",
    "raw_mb": 682.7,
    "records": 2115938,
-   "services_shown": 11426,
+   "services_shown": 11136,
    "comparisons": 286958,
    "tiers": {
     "comparable": 43301,
-    "likely": 35074,
-    "hidden": 208583
+    "likely": 15021,
+    "hidden": 228636
    },
    "cash_lower": {
     "comparable": 27527,
-    "likely": 27518
+    "likely": 14528
    },
-   "seconds": 12.8,
+   "seconds": 14.3,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -42,30 +37,25 @@
    "file": "1023024882.csv",
    "raw_mb": 670.9,
    "records": 2088859,
-   "services_shown": 11442,
+   "services_shown": 11160,
    "comparisons": 275337,
    "tiers": {
     "comparable": 44157,
-    "likely": 35108,
-    "hidden": 196072
+    "likely": 15078,
+    "hidden": 216102
    },
    "cash_lower": {
     "comparable": 28279,
-    "likely": 27571
+    "likely": 14575
    },
-   "seconds": 11.8,
+   "seconds": 12.3,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -75,29 +65,25 @@
    "file": "1033124961.csv",
    "raw_mb": 674.7,
    "records": 2090753,
-   "services_shown": 11429,
+   "services_shown": 11140,
    "comparisons": 276955,
    "tiers": {
     "comparable": 43341,
-    "likely": 31726,
-    "hidden": 201888
+    "likely": 15026,
+    "hidden": 218588
    },
    "cash_lower": {
     "comparable": 27486,
-    "likely": 25554
+    "likely": 14531
    },
-   "seconds": 11.8,
+   "seconds": 13.1,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford"
+    "Oscar"
    ]
   },
   {
@@ -107,30 +93,25 @@
    "file": "1043224355.csv",
    "raw_mb": 796.1,
    "records": 2352566,
-   "services_shown": 11442,
+   "services_shown": 11159,
    "comparisons": 286332,
    "tiers": {
     "comparable": 44058,
-    "likely": 35106,
-    "hidden": 207168
+    "likely": 15060,
+    "hidden": 227214
    },
    "cash_lower": {
     "comparable": 28210,
-    "likely": 27539
+    "likely": 14557
    },
-   "seconds": 15.1,
+   "seconds": 14.4,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -140,30 +121,25 @@
    "file": "1063426377.csv",
    "raw_mb": 688.5,
    "records": 2133400,
-   "services_shown": 11428,
+   "services_shown": 11137,
    "comparisons": 287506,
    "tiers": {
     "comparable": 43347,
-    "likely": 35072,
-    "hidden": 209087
+    "likely": 15020,
+    "hidden": 229139
    },
    "cash_lower": {
     "comparable": 27485,
-    "likely": 27501
+    "likely": 14526
    },
-   "seconds": 12.6,
+   "seconds": 13.2,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -173,30 +149,25 @@
    "file": "1073535027.csv",
    "raw_mb": 789.7,
    "records": 2344985,
-   "services_shown": 11443,
+   "services_shown": 11159,
    "comparisons": 289815,
    "tiers": {
     "comparable": 44085,
-    "likely": 35108,
-    "hidden": 210622
+    "likely": 15046,
+    "hidden": 230684
    },
    "cash_lower": {
     "comparable": 28253,
-    "likely": 27607
+    "likely": 14544
    },
-   "seconds": 13.4,
+   "seconds": 14.9,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -206,30 +177,25 @@
    "file": "1124032982.csv",
    "raw_mb": 673.8,
    "records": 2085802,
-   "services_shown": 11427,
+   "services_shown": 11136,
    "comparisons": 286496,
    "tiers": {
     "comparable": 43297,
-    "likely": 35075,
-    "hidden": 208124
+    "likely": 15025,
+    "hidden": 228174
    },
    "cash_lower": {
     "comparable": 27456,
-    "likely": 27748
+    "likely": 14531
    },
-   "seconds": 12.1,
+   "seconds": 14.3,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -239,30 +205,25 @@
    "file": "1427063270.csv",
    "raw_mb": 680.6,
    "records": 2108285,
-   "services_shown": 11425,
+   "services_shown": 11137,
    "comparisons": 286484,
    "tiers": {
     "comparable": 43274,
-    "likely": 35072,
-    "hidden": 208138
+    "likely": 15017,
+    "hidden": 228193
    },
    "cash_lower": {
     "comparable": 27460,
-    "likely": 27570
+    "likely": 14523
    },
-   "seconds": 12.6,
+   "seconds": 13.4,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -272,30 +233,25 @@
    "file": "1467469023.csv",
    "raw_mb": 793.3,
    "records": 2343750,
-   "services_shown": 11442,
+   "services_shown": 11159,
    "comparisons": 285255,
    "tiers": {
     "comparable": 44058,
-    "likely": 35106,
-    "hidden": 206091
+    "likely": 15060,
+    "hidden": 226137
    },
    "cash_lower": {
     "comparable": 28210,
-    "likely": 27742
+    "likely": 14557
    },
-   "seconds": 13.5,
+   "seconds": 14.8,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -305,30 +261,25 @@
    "file": "1679587679.csv",
    "raw_mb": 681.2,
    "records": 2117888,
-   "services_shown": 11442,
+   "services_shown": 11160,
    "comparisons": 288109,
    "tiers": {
     "comparable": 44142,
-    "likely": 35108,
-    "hidden": 208859
+    "likely": 15070,
+    "hidden": 228897
    },
    "cash_lower": {
     "comparable": 28264,
-    "likely": 27571
+    "likely": 14567
    },
-   "seconds": 13.0,
+   "seconds": 14.0,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   },
   {
@@ -338,30 +289,25 @@
    "file": "1801803903.csv",
    "raw_mb": 784.8,
    "records": 2331641,
-   "services_shown": 11442,
+   "services_shown": 11158,
    "comparisons": 285180,
    "tiers": {
     "comparable": 44028,
-    "likely": 35106,
-    "hidden": 206046
+    "likely": 15045,
+    "hidden": 226107
    },
    "cash_lower": {
     "comparable": 28233,
-    "likely": 27782
+    "likely": 14542
    },
-   "seconds": 12.8,
+   "seconds": 14.9,
    "payers_shown": [
     "1199SEIU",
-    "Aetna",
     "Anthem",
-    "Cigna",
     "EmblemHealth",
     "Fidelis",
-    "Healthfirst",
     "MetroPlus",
-    "Oscar",
-    "Oxford",
-    "UnitedHealthcare"
+    "Oscar"
    ]
   }
  ]
