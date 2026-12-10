@@ -1,0 +1,238 @@
+<meta charset="utf-8">
+<title>Cash or Insurance? Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+:root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--soft:#5E5E63;--line:#D9D9DE;--accent:#0066CC;--accent-bg:#E8F1FB;--good:#1B7F3B;--good-bg:#E7F4EA;--warn:#9A5B00;--warn-bg:#FDF1DC;--bad:#B42318;--chip:#ECECF0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0F;--card:#1A1A1F;--ink:#F5F5F7;--soft:#A1A1A6;--line:#2E2E35;--accent:#2997FF;--accent-bg:#0F2740;--good:#4CC46E;--good-bg:#11291A;--warn:#FBBF24;--warn-bg:#2E230C;--bad:#FF6B5E;--chip:#26262C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0F;--card:#1A1A1F;--ink:#F5F5F7;--soft:#A1A1A6;--line:#2E2E35;--accent:#2997FF;--accent-bg:#0F2740;--good:#4CC46E;--good-bg:#11291A;--warn:#FBBF24;--warn-bg:#2E230C;--bad:#FF6B5E;--chip:#26262C;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 40px}
+[hidden]{display:none!important}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:clamp(34px,9vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:18px;margin:0;font-weight:700}
+.sub{color:var(--soft);margin:8px 0 0;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lbl{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+select,input[type=search]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;box-sizing:border-box}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.results{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.results button{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.results button:last-child{border-bottom:0}
+.results small{color:var(--soft);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.val{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){#beyond .two{grid-template-columns:1fr}}
+.box{background:var(--bg);border-radius:14px;padding:12px 14px;min-width:0}
+.box p{margin:0}
+.box .n{font-size:clamp(22px,6.5vw,28px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.box.win{outline:2px solid var(--good)}
+.verdict{border-radius:14px;padding:14px 16px;font-size:20px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.v-cash{background:var(--good-bg);color:var(--good)}.v-ins{background:var(--accent-bg);color:var(--accent)}.v-unk{background:var(--warn-bg);color:var(--warn)}
+ul.checks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+ul.checks li{display:flex;gap:8px}
+.y{color:var(--good);font-weight:700}.u{color:var(--warn);font-weight:700}.n{color:var(--bad);font-weight:700}
+details{font-size:14px;color:var(--soft)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.foot{font-size:13px;color:var(--soft);text-align:center;margin:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.v-likely{background:var(--warn-bg);color:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--warn-bg);color:var(--warn);margin-left:6px;vertical-align:2px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp th{text-align:left;color:var(--soft);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:8px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.cmp td.r,table.cmp th.r{text-align:right}
+table.cmp tr.me td{font-weight:700}
+.btn{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:12px;padding:10px 12px;cursor:pointer}
+</style>
+
+<main>
+<header>
+<h1>Cash or insurance?</h1>
+<p class="sub">Same hospital, same service, two published prices. Which one costs you less?</p>
+</header>
+
+<section class="card" aria-label="Choose a hospital and service">
+<span class="lbl">1 · Hospital</span>
+<select id="hosp" aria-label="Hospital"></select>
+<span class="lbl">2 · What are you getting?</span>
+<div class="chips" id="popular"></div>
+<input type="search" id="q" placeholder="Search services, like “MRI” or 70551" autocomplete="off">
+<div class="results" id="results" hidden></div>
+<div id="picked" hidden><p style="margin:0;font-weight:700" id="pname"></p><p class="meta" id="pmeta"></p></div>
+</section>
+
+<section class="card" id="plancard" hidden aria-label="Your insurance">
+<span class="lbl">3 · Your insurance</span>
+<select id="payer" aria-label="Insurer"></select>
+<select id="plan" aria-label="Plan"></select>
+<p class="meta" id="hiddenNote"></p>
+</section>
+
+<section class="card" id="dedcard" hidden aria-label="Your deductible">
+<div class="row"><span class="lbl">4 · Deductible left this year</span><span class="val" id="dedv"></span></div>
+<input id="ded" type="range" min="0" max="5000" step="50" value="1955" aria-label="Deductible left this year">
+<div class="chips" id="dedchips"><button class="chip" data-v="0">Already met</button><button class="chip" data-v="500">$500</button><button class="chip" data-v="1955">$1,955 (average)</button><button class="chip" data-v="3000">$3,000</button></div>
+<div class="row"><span class="lbl">Other medical bills you expect this year</span><span class="val" id="othv"></span></div>
+<input id="other" type="range" min="0" max="10000" step="100" value="0" aria-label="Other medical bills you expect this year">
+<p class="meta" style="margin:-4px 0 0">Paying cash doesn’t count toward your deductible, so later care costs more. This accounts for that.</p>
+<div class="row"><span class="lbl">After the deductible you pay</span><span class="val" id="coiv"></span></div>
+<div class="chips" id="coichips"><button class="chip" data-v="10">10%</button><button class="chip" data-v="20">20%</button><button class="chip" data-v="30">30%</button></div>
+</section>
+
+<section class="card" id="out" hidden aria-live="polite"></section>
+<section class="card" id="cmpcard" hidden aria-live="polite"></section>
+
+<section class="card" id="beyond" aria-label="Beyond price">
+<h2>Beyond price</h2>
+<p class="meta">Money isn’t the only reason to choose. Some trade-offs to weigh:</p>
+<div class="two" style="align-items:start">
+<div><p style="margin:0 0 6px;font-weight:700">Cash can be better for</p>
+<ul class="checks" style="margin:0">
+<li><span class="y">✓</span><span><b>Privacy.</b> Pay in full and you can ask the provider not to tell your insurer (HIPAA).</span></li>
+<li><span class="y">✓</span><span><b>No insurer approval.</b> No prior authorization or network rules. You still need a doctor’s order.</span></li>
+<li><span class="y">✓</span><span><b>A known price.</b> Self-pay patients get a written Good Faith Estimate.</span></li>
+<li><span class="y">✓</span><span><b>Less paperwork.</b> No claims or denials.</span></li>
+</ul></div>
+<div><p style="margin:0 0 6px;font-weight:700">Insurance can be better for</p>
+<ul class="checks" style="margin:0">
+<li><span class="y">✓</span><span><b>Surprises.</b> If care gets more complicated, your costs are capped.</span></li>
+<li><span class="y">✓</span><span><b>Your rights.</b> Appeals, state oversight, surprise-bill protection.</span></li>
+<li><span class="y">✓</span><span><b>Ongoing care.</b> Your records and spending stay in one place.</span></li>
+<li><span class="y">✓</span><span><b>No upfront bill.</b> Cash is usually due on the day.</span></li>
+</ul></div>
+</div>
+</section>
+<section class="card" id="about">
+<h2>How this works</h2>
+<p class="meta" id="aboutText"></p>
+<div class="stats" id="stats"></div>
+<details><summary>Hospitals in this demo</summary><div id="hlist"></div></details>
+<details><summary>How we tested it</summary><div id="tests"></div></details>
+</section>
+
+<p class="foot">Published prices from NYC Health + Hospitals’ 2026 price-transparency files. A class demo, not a quote: ask the hospital before you pay. Paying cash usually doesn’t count toward your deductible.</p>
+<p class="foot">Bryce Miranda &amp; Vinuk Ranaweera · NYU Big Data · Dec 2026</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const whole=n=>'$'+Math.round(n).toLocaleString('en-US');
+const pctf=x=>(100*x).toFixed(1)+'%';
+const fmt=n=>n.toLocaleString('en-US');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const POPULAR=[['70551','Brain MRI'],['73721','Knee MRI'],['70450','Head CT'],['74177','Abdomen CT'],['71046','Chest X-ray'],['76700','Abdominal ultrasound'],['77067','Mammogram'],['45378','Colonoscopy'],['85025','Blood count'],['80053','Metabolic panel']];
+const RC=[[300,319,'Lab'],[320,329,'X-ray'],[330,339,'Radiation therapy'],[340,349,'Nuclear medicine'],[350,359,'CT'],[360,369,'Operating room'],[400,409,'Imaging'],[410,419,'Respiratory'],[420,429,'Physical therapy'],[430,439,'Occupational therapy'],[440,449,'Speech therapy'],[450,459,'Emergency room'],[460,469,'Pulmonary'],[470,479,'Audiology'],[480,489,'Cardiology'],[490,499,'Ambulatory surgery'],[510,519,'Clinic'],[610,619,'MRI'],[730,739,'EKG'],[750,759,'GI services'],[920,929,'Diagnostic services'],[940,949,'Therapy services'],[250,259,'Pharmacy'],[260,269,'IV therapy'],[270,279,'Supplies'],[636,636,'Drugs']];
+const dept=rc=>{if(!rc)return'';const n=+rc;const r=RC.find(([a,b])=>n>=a&&n<=b);return r?r[2]:'Dept. '+rc};
+const titleCase=s=>s.toLowerCase().replace(/(^|[\s(\/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+let H,TESTS,cur=null,svc=null,entry=null,coi=20;const idxCache={},shardCache={};
+async function getIndex(slug){if(!idxCache[slug])idxCache[slug]=await fetch('data/h/'+slug+'/index.json').then(r=>r.json());return idxCache[slug]}
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=s=>{let c=0xFFFFFFFF;for(const ch of s)c=CRC[(c^ch.charCodeAt(0))&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+async function getCode(code){const b=crc32(code)%H.buckets;if(!shardCache[b])shardCache[b]=await fetch('data/s/'+b+'.json').then(r=>r.json());return shardCache[b][code]||{}}
+async function getEntry(slug,s){const byH=await getCode(s[1]);const e=(byH[slug]||[]).find(x=>x[0]===s[0]);return[e[1],e[2]]}
+async function load(){
+  try{[H,TESTS]=await Promise.all(['data/hospitals.json','data/tests.json'].map(u=>fetch(u).then(r=>r.json())))}catch(e){$('q').placeholder='Couldn’t load the price data. Refresh to try again.';return}
+  const hs=$('hosp');H.hospitals.sort((a,b)=>a.name.localeCompare(b.name));H.hospitals.forEach(h=>{const o=el('option',null,h.name);o.value=h.slug;hs.append(o)});
+  const b=H.hospitals.find(h=>/bellevue/i.test(h.name));if(b)hs.value=b.slug;
+  drawAbout();await switchHospital();
+}
+async function switchHospital(){
+  cur=await getIndex($('hosp').value);svc=entry=null;['picked','plancard','dedcard','out','cmpcard'].forEach(i=>$(i).hidden=true);
+  $('q').placeholder='Search '+fmt(cur.services.length)+' services, like “MRI” or 70551';
+  const pop=$('popular');pop.replaceChildren();
+  POPULAR.forEach(([code,label])=>{const s=best(cur.services.filter(x=>x[1]===code));if(!s)return;const b=el('button','chip',label);b.onclick=()=>pick(s);pop.append(b)});
+}
+const best=list=>list.sort((a,b)=>(b[4]*2+b[5])-(a[4]*2+a[5]))[0];
+function search(){
+  const q=$('q').value.trim().toLowerCase(),box=$('results');box.replaceChildren();
+  if(q.length<2){box.hidden=true;return}
+  const hits=cur.services.filter(s=>s[1].toLowerCase()===q||s[2].toLowerCase().includes(q)).sort((a,b)=>(b[4]+b[5])-(a[4]+a[5])).slice(0,12);
+  box.hidden=false;
+  if(!hits.length){const p=el('p','meta','No services match. Try a code like 70551.');p.style.padding='10px 12px';box.append(p);return}
+  hits.forEach(s=>{const b=el('button');b.append(el('span',null,titleCase(s[2])),el('small',null,s[1]+(s[7]?' · '+dept(s[7]):'')));b.onclick=()=>pick(s);box.append(b)});
+}
+async function pick(s){
+  svc=s;$('results').hidden=true;$('q').value='';
+  try{entry=await getEntry($('hosp').value,s)}catch(e){$('pmeta').textContent='Couldn’t load this service. Try again.';return}
+  $('picked').hidden=false;$('pname').textContent=titleCase(s[2]);
+  $('pmeta').textContent='Code '+s[1]+(s[7]?' · '+dept(s[7])+' (revenue code '+s[7]+')':'')+' · cash price '+money(s[3]);
+  document.querySelectorAll('#popular .chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===(POPULAR.find(p=>p[0]===s[1])||[])[1]));
+  const payers=[...new Set(entry[1].map(p=>p[0]))].map(i=>[i,cur.payers[i]]).sort((a,b)=>a[1].localeCompare(b[1]));
+  const ps=$('payer');ps.replaceChildren();payers.forEach(([i,n])=>{const o=el('option',null,n);o.value=i;ps.append(o)});
+  const pre=payers.find(p=>entry[1].some(x=>x[0]===p[0]&&x[3]===0));if(pre)ps.value=pre[0];
+  $('hiddenNote').textContent=s[6]?s[6]+' other insurer plan'+(s[6]>1?'s':'')+' for this service can’t be compared fairly (case rates, per-visit prices, conflicting prices) and '+(s[6]>1?'are':'is')+' left out.':'';
+  fillPlans();$('plancard').hidden=$('dedcard').hidden=$('out').hidden=false;$('cmpcard').hidden=true;
+}
+function fillPlans(){
+  const pl=$('plan');pl.replaceChildren();
+  entry[1].forEach((p,k)=>{if(p[0]!==+$('payer').value)return;const o=el('option',null,cur.plans[p[1]]+(p[3]===1?' (likely comparable)':''));o.value=k;pl.append(o)});
+  const ok=[...pl.options].find(o=>entry[1][+o.value][3]===0);if(ok)pl.value=ok.value;
+  draw();
+}
+function costs(cash,rate,left){const other=+$('other').value,pay=x=>Math.min(x,left)+coi/100*Math.max(0,x-left);const room=Math.max(0,left-other),fromDed=Math.min(rate,room),rest=rate-fromDed;return{ins:pay(rate+other)-pay(other),fromDed,rest,other}}
+function draw(){
+  const left=+$('ded').value;$('dedv').textContent=left===0?'Met':whole(left);$('othv').textContent=whole(+$('other').value);$('coiv').textContent=coi+'%';
+  document.querySelectorAll('#dedchips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.v===left));
+  document.querySelectorAll('#coichips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.v===coi));
+  if(!entry)return;const p=entry[1][+$('plan').value],cash=svc[3],rate=p[2],out=$('out');out.replaceChildren();
+  const {ins,fromDed,rest,other}=costs(cash,rate,left),cashWins=cash<ins-0.005,tie=Math.abs(cash-ins)<0.005;
+  const two=el('div','two');
+  const b1=el('div','box'+(cashWins?' win':''));b1.append(el('p','meta','Pay cash'),el('p','n',money(cash)));
+  const b2=el('div','box'+(!cashWins&&!tie?' win':''));b2.append(el('p','meta','Use insurance'),el('p','n',money(ins)));two.append(b1,b2);
+  out.append(tie?el('div','verdict v-ins','About the same either way'):cashWins?el('div','verdict v-cash','Cash saves you '+money(ins-cash)):el('div','verdict v-ins','Insurance saves you '+money(cash-ins)),two);
+  out.append(el('p','meta','Your insurer’s negotiated price is '+money(rate)+'. '+(other>0?'With '+whole(other)+' of other care expected this year, '+(fromDed===0?'your deductible will be used up anyway, so this adds '+coi+'% of it.':(rest===0?'you still pay all of it, since it falls within your deductible.':'this adds '+money(fromDed)+' toward your deductible, then '+coi+'% of the rest.')):(rest===0?'It all falls within your deductible, so you pay all of it.':fromDed===0?'Your deductible is met, so you pay '+coi+'% of it.':'You pay '+money(fromDed)+' to finish your deductible, then '+coi+'% of the remaining '+money(rest)+'.'))));
+  if(p[3]===1){const w=el('div','verdict v-likely');w.style.fontSize='15px';w.textContent='Likely comparable, with a caveat';out.append(w);
+    if(p[4]&1)out.append(el('p','meta','The file adds a condition that can change this price: “'+cur.footnotes[p[5]].replace(/\s+/g,' ').trim()+'”'));
+    if(p[4]&2)out.append(el('p','meta','The file doesn’t say what unit the insurer’s price is for. It’s a fee-schedule price on the same line, so it’s probably one service.'))}
+  if(cashWins)out.append(el('p','meta','“Use insurance” is how much more you’d pay this year, counting your other expected care. The doctor’s bill (e.g. the radiologist) is separate and not included.'));
+  const d=el('details');d.append(el('summary',null,'Where this comes from'));
+  d.append(el('p','meta',H.hospitals.find(h=>h.slug===$('hosp').value).name+' price file, line'+(p[7]>1?'s ':' ')+p[6].map(fmt).join(', ')+(p[7]>2?' and '+(p[7]-2)+' more':'')+'. '+(p[3]===0?'Passed all seven fairness checks.':'Passed every check except the caveat above.')));out.append(d);
+  const btn=el('button','btn','Compare this at every H+H hospital');btn.onclick=compareAll;out.append(btn);
+}
+async function compareAll(){
+  const card=$('cmpcard');card.hidden=false;card.replaceChildren(el('p','meta','Loading '+H.hospitals.length+' hospitals…'));
+  const p=entry[1][+$('plan').value],payer=cur.payers[p[0]],plan=cur.plans[p[1]],code=svc[1],left=+$('ded').value,rows=[];
+  const byH=await getCode(code);
+  await Promise.all(H.hospitals.map(async h=>{try{const I=await getIndex(h.slug);const cands=byH[h.slug]||[];
+    let found=null;for(const [sid,gross,plans] of cands){const s=I.services.find(x=>x[0]===sid);const q=plans.find(x=>I.payers[x[0]]===payer&&I.plans[x[1]]===plan);if(q&&(!found||s[3]<found.cash))found={cash:s[3],rate:q[2],tier:q[3]}}
+    const cashOnly=cands.length?Math.min(...cands.map(c=>I.services.find(x=>x[0]===c[0])[3])):null;rows.push({h,found,cashOnly})}catch(e){rows.push({h,found:null,cashOnly:null})}}));
+  rows.forEach(r=>{r.ins=r.found?costs(r.found.cash,r.found.rate,left).ins:null;r.cash=r.found?r.found.cash:r.cashOnly;r.bestv=r.found?Math.min(r.ins,r.found.cash):r.cash});
+  rows.sort((a,b)=>(a.bestv??1e12)-(b.bestv??1e12));
+  card.replaceChildren(el('h2',null,'Same service, every H+H hospital'),el('p','meta',titleCase(svc[2]).slice(0,60)+' · '+payer+' · '+plan+' · your deductible and coinsurance'));
+  const t=el('table','cmp'),hd=el('tr');['Hospital','Cash','Insurance','Best'].forEach((x,i)=>{const th=el('th',i?'r':null,x);hd.append(th)});t.append(hd);
+  rows.forEach(r=>{if(r.cash==null)return;const tr=el('tr',r.h.slug===$('hosp').value?'me':null);
+    tr.append(el('td',null,r.h.name.replace(/ (Hospital|Medical) Center$| Hospital$/,'')),el('td','r',money(r.cash)),el('td','r',r.found?money(r.ins)+(r.found.tier?' *':''):'—'),el('td','r',r.found?(r.found.cash<r.ins-0.005?'Cash':'Insurance'):'Cash only'));t.append(tr)});
+  const wrap=el('div');wrap.style.overflowX='auto';wrap.append(t);card.append(wrap);
+  const miss=rows.filter(r=>r.cash==null).length;
+  card.append(el('p','meta','— means your plan has no comparable price for this service there. * likely comparable. '+(miss?miss+' hospital'+(miss>1?'s don’t':' doesn’t')+' list this service.':'')));
+}
+function drawAbout(){
+  const hs=H.hospitals,sum=k=>hs.reduce((a,h)=>a+k(h),0),rec=sum(h=>h.records),tot=sum(h=>h.comparisons),c=sum(h=>h.tiers.comparable),l=sum(h=>h.tiers.likely),cl=sum(h=>h.cash_lower.comparable),mb=sum(h=>h.raw_mb),secs=sum(h=>h.seconds);
+  $('aboutText').textContent='Every number comes from the official price files of '+hs.length+' NYC Health + Hospitals hospital'+(hs.length>1?'s':'')+' ('+(mb/1000).toFixed(2)+' GB, '+fmt(rec)+' price records). Our pipeline checks each insurer’s price against the cash price with seven fairness checks. Plans that pass all seven are shown; plans whose only issue is a footnote or a missing unit note are shown as “likely comparable”; the rest are left out.';
+  const st=$('stats');[[fmt(tot),'insurer comparisons checked'],[fmt(c),'pass all seven checks'],[fmt(l),'likely comparable'],[pctf(cl/c),'cash lower (all seven pass)']].forEach(([b,s])=>{const d=el('div','stat');d.append(el('b',null,b),el('span',null,s));st.append(d)});
+  const t=el('table','cmp'),hd=el('tr');['Hospital','Records','Comparable','Cash lower'].forEach((x,i)=>hd.append(el('th',i?'r':null,x)));t.append(hd);
+  hs.forEach(h=>{const tr=el('tr');tr.append(el('td',null,h.name),el('td','r',fmt(h.records)),el('td','r',fmt(h.tiers.comparable)),el('td','r',h.tiers.comparable?pctf(h.cash_lower.comparable/h.tiers.comparable):'—'));t.append(tr)});
+  const w=el('div');w.style.overflowX='auto';w.append(t);$('hlist').append(w,el('p','meta','Built in '+Math.round(secs)+' s total on a 2-core machine.'));
+  const A=TESTS.A_rule_tests,B=TESTS.B_fidelity,C=TESTS.C_agreement,E=C.elmhurst_holdout,ul=el('ul','checks');
+  [['Rule tests',A.passed+' of '+A.total+' hand-made edge cases give the expected verdict.'],
+   ['Fidelity',fmt(B.raw_lines_rechecked)+' raw file lines (Bellevue and Elmhurst) re-read with a separate parser: '+B.mismatches+' mismatches; record counts match exactly.'],
+   ['Human review, independent test',E.likely[0]+' of 18 blind-reviewed Elmhurst pairs agree with the human label when “likely comparable” counts as comparable ('+E.strict[0]+' of 18 with strict rules). The rules were never tuned on these pairs. The one miss is a one-cent rounding difference.'],
+   ['Human review, Bellevue',C.bellevue.likely[0]+' of 18 agree ('+C.bellevue.strict[0]+' strict). Three rule fixes came from these pairs, so they are not an independent test.']
+  ].forEach(([h,s])=>{const li=el('li');li.append(el('span','y','✓'));const sp=el('span');sp.append(el('b',null,h+': '),document.createTextNode(s));li.append(sp);ul.append(li)});
+  $('tests').append(ul);
+}
+$('hosp').onchange=switchHospital;$('q').oninput=search;$('payer').onchange=fillPlans;$('plan').onchange=draw;$('ded').oninput=draw;$('other').oninput=draw;
+document.querySelectorAll('#dedchips .chip').forEach(c=>c.onclick=()=>{$('ded').value=c.dataset.v;draw()});
+document.querySelectorAll('#coichips .chip').forEach(c=>c.onclick=()=>{coi=+c.dataset.v;draw()});
+draw();load();
+</script>

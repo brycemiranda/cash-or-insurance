@@ -1,0 +1,53 @@
+{
+ "A_rule_tests": {
+  "passed": 26,
+  "total": 26,
+  "failures": []
+ },
+ "B_fidelity": {
+  "raw_lines_rechecked": 605474,
+  "mismatches": 0,
+  "hospitals": [
+   "Bellevue",
+   "Elmhurst"
+  ]
+ },
+ "C_agreement": {
+  "bellevue": {
+   "strict": [
+    14,
+    18
+   ],
+   "likely": [
+    18,
+    18
+   ],
+   "kappa": 0.65
+  },
+  "elmhurst_holdout": {
+   "strict": [
+    12,
+    18
+   ],
+   "likely": [
+    17,
+    18
+   ],
+   "kappa": 0.39,
+   "likely_wilson": [
+    74.2,
+    99.0
+   ]
+  }
+ },
+ "D_efficiency": {
+  "pipeline_seconds": 12.1,
+  "peak_memory_mb": 2440,
+  "records": 2133400,
+  "records_per_second": 175632,
+  "raw_mb": 688.5,
+  "output_mb": 12.5,
+  "size_reduction_percent": 98.2,
+  "phone_download_kb": 1420
+ }
+}

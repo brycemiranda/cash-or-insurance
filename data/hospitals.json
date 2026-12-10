@@ -1,0 +1,368 @@
+{
+ "built": "2026-12-09",
+ "buckets": 40,
+ "hospitals": [
+  {
+   "slug": "metropolitan-hospital-center",
+   "name": "Metropolitan Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1013924372.csv",
+   "raw_mb": 682.7,
+   "records": 2115938,
+   "services_shown": 11426,
+   "comparisons": 286958,
+   "tiers": {
+    "comparable": 43301,
+    "likely": 35074,
+    "hidden": 208583
+   },
+   "cash_lower": {
+    "comparable": 27527,
+    "likely": 27518
+   },
+   "seconds": 12.8,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "north-central-bronx",
+   "name": "North Central Bronx",
+   "updated": "2026-09-05",
+   "file": "1023024882.csv",
+   "raw_mb": 670.9,
+   "records": 2088859,
+   "services_shown": 11442,
+   "comparisons": 275337,
+   "tiers": {
+    "comparable": 44157,
+    "likely": 35108,
+    "hidden": 196072
+   },
+   "cash_lower": {
+    "comparable": 28279,
+    "likely": 27571
+   },
+   "seconds": 11.8,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "harlem-hospital-center",
+   "name": "Harlem Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1033124961.csv",
+   "raw_mb": 674.7,
+   "records": 2090753,
+   "services_shown": 11429,
+   "comparisons": 276955,
+   "tiers": {
+    "comparable": 43341,
+    "likely": 31726,
+    "hidden": 201888
+   },
+   "cash_lower": {
+    "comparable": 27486,
+    "likely": 25554
+   },
+   "seconds": 11.8,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford"
+   ]
+  },
+  {
+   "slug": "kings-county-hospital-center",
+   "name": "Kings County Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1043224355.csv",
+   "raw_mb": 796.1,
+   "records": 2352566,
+   "services_shown": 11442,
+   "comparisons": 286332,
+   "tiers": {
+    "comparable": 44058,
+    "likely": 35106,
+    "hidden": 207168
+   },
+   "cash_lower": {
+    "comparable": 28210,
+    "likely": 27539
+   },
+   "seconds": 15.1,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "elmhurst-hospital-center",
+   "name": "Elmhurst Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1063426377.csv",
+   "raw_mb": 688.5,
+   "records": 2133400,
+   "services_shown": 11428,
+   "comparisons": 287506,
+   "tiers": {
+    "comparable": 43347,
+    "likely": 35072,
+    "hidden": 209087
+   },
+   "cash_lower": {
+    "comparable": 27485,
+    "likely": 27501
+   },
+   "seconds": 12.6,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "bellevue-hospital-center",
+   "name": "Bellevue Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1073535027.csv",
+   "raw_mb": 789.7,
+   "records": 2344985,
+   "services_shown": 11443,
+   "comparisons": 289815,
+   "tiers": {
+    "comparable": 44085,
+    "likely": 35108,
+    "hidden": 210622
+   },
+   "cash_lower": {
+    "comparable": 28253,
+    "likely": 27607
+   },
+   "seconds": 13.4,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "south-brooklyn-health",
+   "name": "South Brooklyn Health",
+   "updated": "2026-09-05",
+   "file": "1124032982.csv",
+   "raw_mb": 673.8,
+   "records": 2085802,
+   "services_shown": 11427,
+   "comparisons": 286496,
+   "tiers": {
+    "comparable": 43297,
+    "likely": 35075,
+    "hidden": 208124
+   },
+   "cash_lower": {
+    "comparable": 27456,
+    "likely": 27748
+   },
+   "seconds": 12.1,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "lincoln-medical-center",
+   "name": "Lincoln Medical Center",
+   "updated": "2026-09-05",
+   "file": "1427063270.csv",
+   "raw_mb": 680.6,
+   "records": 2108285,
+   "services_shown": 11425,
+   "comparisons": 286484,
+   "tiers": {
+    "comparable": 43274,
+    "likely": 35072,
+    "hidden": 208138
+   },
+   "cash_lower": {
+    "comparable": 27460,
+    "likely": 27570
+   },
+   "seconds": 12.6,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "woodhull-medical-center",
+   "name": "Woodhull Medical Center",
+   "updated": "2026-09-05",
+   "file": "1467469023.csv",
+   "raw_mb": 793.3,
+   "records": 2343750,
+   "services_shown": 11442,
+   "comparisons": 285255,
+   "tiers": {
+    "comparable": 44058,
+    "likely": 35106,
+    "hidden": 206091
+   },
+   "cash_lower": {
+    "comparable": 28210,
+    "likely": 27742
+   },
+   "seconds": 13.5,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "jacobi-medical-center",
+   "name": "Jacobi Medical Center",
+   "updated": "2026-09-05",
+   "file": "1679587679.csv",
+   "raw_mb": 681.2,
+   "records": 2117888,
+   "services_shown": 11442,
+   "comparisons": 288109,
+   "tiers": {
+    "comparable": 44142,
+    "likely": 35108,
+    "hidden": 208859
+   },
+   "cash_lower": {
+    "comparable": 28264,
+    "likely": 27571
+   },
+   "seconds": 13.0,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  },
+  {
+   "slug": "queens-hospital-center",
+   "name": "Queens Hospital Center",
+   "updated": "2026-09-05",
+   "file": "1801803903.csv",
+   "raw_mb": 784.8,
+   "records": 2331641,
+   "services_shown": 11442,
+   "comparisons": 285180,
+   "tiers": {
+    "comparable": 44028,
+    "likely": 35106,
+    "hidden": 206046
+   },
+   "cash_lower": {
+    "comparable": 28233,
+    "likely": 27782
+   },
+   "seconds": 12.8,
+   "payers_shown": [
+    "1199SEIU",
+    "Aetna",
+    "Anthem",
+    "Cigna",
+    "EmblemHealth",
+    "Fidelis",
+    "Healthfirst",
+    "MetroPlus",
+    "Oscar",
+    "Oxford",
+    "UnitedHealthcare"
+   ]
+  }
+ ]
+}
